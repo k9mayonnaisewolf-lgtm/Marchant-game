@@ -920,11 +920,11 @@
       g.countries.push(arcus);
       generateBatch(g);
       // Mark Arcus fully known except maybe history/politics discovered over time
-      revealCountryFields(arcus, [`name`, `coord`, `climate`, `terrain`, `industry`, `kifu`, `demand`, `danger`, `population`]);
+      revealCountryFields(arcus, [`name`, `coord`, `climate`, `terrain`, `industry`, `kifu`, `demand`, `danger`, `population`], g.day);
       // Reveal 3 nearby countries' rumor names & coords at start so player has clear destinations
       const nearOnes = g.countries.slice(1, 4);
       nearOnes.forEach(c => {
-        revealCountryFields(c, [`coord`, `name`]);
+        revealCountryFields(c, [`coord`, `name`], g.day);
         c.rumored = true;
       });
 
@@ -1222,14 +1222,14 @@
       return lv;
     }
 
-    function revealCountryFields(country, fields) {
+    function revealCountryFields(country, fields, day = (G ? G.day : 1)) {
       let newly = 0;
       fields.forEach(f => {
         if (!country.knownFields[f]) {
           country.knownFields[f] = true;
           country.knownDay = country.knownDay || {};
-          country.knownDay[f] = G.day;
-          if (f === `demand`) country.demandSnap = { day: G.day, ids: demIds(country) };
+          country.knownDay[f] = day;
+          if (f === `demand`) country.demandSnap = { day, ids: demIds(country) };
           newly++;
         }
       });
